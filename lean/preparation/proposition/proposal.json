@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension $d$ is arbitrary, $S$ is a finite subset of $\\mathbb Z^d$",
+      "id": "dimension-and-step-set",
+      "lean_fragment": "  ∀ (d : ℕ),\n    let Point := Fin d → ℤ\n    ∀ (S : Finset Point),\n      let Step := {s : Point // s ∈ S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal walk uses steps from $S$ and all its vertices, including its initial and final vertices, lie in $\\mathbb Z_{\\ge 0}^d$.",
+      "id": "legal-walks",
+      "lean_fragment": "      let inOrthant (point : Point) : Prop :=\n        ∀ i, 0 ≤ point i\n      let vertices (start : Point) (word : List Step) : List Point :=\n        word.scanl (fun point step => point + step.val) start\n      let legal (start : Point) (word : List Step) : Prop :=\n        ∀ point ∈ vertices start word, inOrthant point",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight of a walk is the product of its step weights, with the empty product equal to one.",
+      "id": "walk-weight",
+      "lean_fragment": "      let walkWeight (weight : Step → ℝ) (word : List Step) : ℝ :=\n        (word.map weight).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $Q_a(x_1,\\ldots,x_d;t)$ be the formal generating series of walks from the origin in the nonnegative orthant. Each walk of length $n$ ending at $\\mathbf i=(i_1,\\ldots,i_d)$ contributes its weight times $x_1^{i_1}\\cdots x_d^{i_d}t^n$. Let $Q$ be the series for the same walks with every step weight equal to one.",
+      "id": "origin-series",
+      "lean_fragment": "      let coefficient (weight : Step → ℝ) (exponent : Fin d → ℕ) (n : ℕ) : ℝ := by\n        classical\n        exact Finset.sum Finset.univ fun f : Fin n → Step =>\n          let word := List.ofFn f\n          if legal 0 word ∧ endpoint 0 word = (fun i => (exponent i : ℤ))\n          then walkWeight weight word else 0\n      let scalesSeries (weight : Step → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n        ∀ (exponent : Fin d → ℕ) (n : ℕ),\n          coefficient weight exponent n =\n            (Finset.prod Finset.univ fun i => α i ^ exponent i) * β ^ n *\n              coefficient (fun _ => 1) exponent n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality of the formal series is coefficientwise at every nonnegative endpoint exponent and time degree, including zero and unreachable indices.",
+      "id": "coefficientwise-scaling",
+      "lean_fragment": "      let scalesSeries (weight : Step → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n        ∀ (exponent : Fin d → ℕ) (n : ℕ),\n          coefficient weight exponent n =\n            (Finset.prod Finset.univ fun i => α i ^ exponent i) * β ^ n *\n              coefficient (fun _ => 1) exponent n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every step weight $a_s$ is a positive real number.",
+      "id": "positive-weights-and-same-scales",
+      "lean_fragment": "      ∀ (weight : Step → ℝ),\n        (∀ step, 0 < weight step) →\n        ∀ (α : Fin d → ℝ) (β : ℝ), scalesSeries weight α β →\n          central weight ∧ stepFormula weight α β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighting is central if any two legal walks with the same length, starting point and endpoint have equal weights. The common starting point may be any point in the orthant.",
+      "id": "centrality",
+      "lean_fragment": "      let central (weight : Step → ℝ) : Prop :=\n        ∀ (start : Point) (first second : List Step),\n          legal start first → legal start second →\n          first.length = second.length → endpoint start first = endpoint start second →\n          walkWeight weight first = walkWeight weight second",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the weighting be central, and must the same scaling constants satisfy\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\nwhere $\\pi_k(s)$ is the $k$th coordinate of the step $s$?",
+      "id": "signed-step-formula",
+      "lean_fragment": "      let stepFormula (weight : Step → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n        ∀ step : Step, weight step = β * Finset.prod Finset.univ (fun i => α i ^ step.val i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2c77776be07ac44ef2e53dad2b152b29899989d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the converse to the rescaling result. It tests whether a rescaling of the unweighted origin series forces centrality and recovers every step weight from the same scales.",
+      "credit": "J. Courtiel, S. Melczer, M. Mishna and K. Raschel posed the conjecture. They credit Cédric Lecouvey and Pierre Tarrago for the root system case. The fixed Trureturing declaration supplies a counterexample in dimension three.",
+      "motivation": "The original question asks how much the generating series of walks from the origin reveals about positive step weights and about walks from arbitrary starting points.",
+      "statement": "Let $Q_a(x_1,\\ldots,x_d;t)$ be the formal generating series of walks from the origin in the nonnegative orthant. Each walk of length $n$ ending at $\\mathbf i=(i_1,\\ldots,i_d)$ contributes its weight times $x_1^{i_1}\\cdots x_d^{i_d}t^n$. Let $Q$ be the series for the same walks with every step weight equal to one.\n\nSuppose the real scaling constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$ satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t).\n$$\nMust the weighting be central, and must the same scaling constants satisfy\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\nwhere $\\pi_k(s)$ is the $k$th coordinate of the step $s$?",
+      "title": "Courtiel, Melczer, Mishna and Raschel’s Conjecture Twenty-One on central weights for lattice walks"
+    },
+    "zh": {
+      "contribution": "冻结命题陈述缩放结果的逆命题，要求从原点无权级数的缩放推出中心赋权，并用同一组缩放常数恢复每个步向量的权重。",
+      "credit": "猜想由 J. Courtiel、S. Melczer、M. Mishna 和 K. Raschel 提出。原文将根系情形归功于 Cédric Lecouvey 和 Pierre Tarrago。Trureturing 的固定声明给出三维反例。",
+      "motivation": "原问题考察原点出发的游走生成级数能否确定正步权，并决定从任意格点出发的游走是否具有中心赋权性质。",
+      "statement": "设 $Q_a(x_1,\\ldots,x_d;t)$ 为从原点出发且始终位于非负正交象限内的游走的形式生成级数。每条长度为 $n$、终点为 $\\mathbf i=(i_1,\\ldots,i_d)$ 的游走贡献其权重乘以 $x_1^{i_1}\\cdots x_d^{i_d}t^n$。设 $Q$ 为同一游走模型中所有步向量的权重均为一时的生成级数。\n\n假设实数缩放常数 $\\alpha_1,\\ldots,\\alpha_d,\\beta$ 满足\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t).\n$$\n该赋权是否必为中心赋权，并且同一组缩放常数是否必满足\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\n其中 $\\pi_k(s)$ 是步向量 $s$ 的第 $k$ 个坐标？",
+      "title": "Courtiel、Melczer、Mishna 和 Raschel 关于格点游走中心赋权的猜想二十一"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-032021-FE4E-CourtielConjectureTwentyOneOnCentralLatticeWalkWeights",
+  "review_scope": {
+    "boundary_cases": "The empty word contributes the constant term at the origin. Unreachable indices contribute zero. Orthant boundaries are included. Lean uses totalized integer powers at zero base. The fixed unit scales give the result on the ordinary domain of the displayed powers as well.",
+    "correspondence": {
+      "conclusion": "The weighting must be central for equal length legal walks with common start and endpoint, and every step weight must satisfy the signed coordinate product with those scales.",
+      "correspondence": "The finite sums enumerate all ordered words of each time degree and the formal change of variables is implemented as coefficient multipliers.",
+      "definitions": "The walk definitions use the nonnegative integer orthant, the step product weight and the two origin generating series of Equations Thirty-Four and Thirty-Five.",
+      "hypotheses": "An arbitrary finite integer step set carries strictly positive real weights and the real spatial and time scales give equality at every coefficient.",
+      "reviewer": "site-review-ZUmXL7SmrZpGIra19WALyvIvjhTE8gv-fevXqKevPqY",
+      "scope": "The target covers the unrestricted converse in the original question. The separate linear independence conjecture and finite degree questions have their own source coordinates.",
+      "source_statement": "Conjecture Twenty-One on page thirty of version two asks for the converse of the weighted to unweighted generating series relation."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sums, lists and real arithmetic. The original mathematical definitions come from the source and the fixed upstream refutation is cited as a separate result.",
+    "domains": "Points have integer coordinates. Endpoint exponents and time degrees are natural numbers. Step weights and scaling constants are real numbers.",
+    "nonvacuity": "The all unit weighting and all unit scales satisfy the series hypothesis. The cited positive weighted model also satisfies it with unit scales and has legal origin walks of positive length.",
+    "preparer": "site-publication-c2c77776be07ac44ef2e53dad2b152b29899989d",
+    "reviewer": "site-review-ZUmXL7SmrZpGIra19WALyvIvjhTE8gv-fevXqKevPqY",
+    "source_sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
+    "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. Courtiel",
+      "S. Melczer",
+      "M. Mishna",
+      "K. Raschel"
+    ],
+    "locator": "Conjecture Twenty-One on page thirty, in the first subsection on conjectures about the converse.",
+    "path": "README.md",
+    "prior_credit": "The source credits Lecouvey and Tarrago with the root-system case. The cited Trureturing theorem refutes the unrestricted conjecture with a three-dimensional counterexample.",
+    "revision": "c2c77776be07ac44ef2e53dad2b152b29899989d",
+    "sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d"
+  },
+  "source_digest": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
+  "sources": {
+    "README.md": {
+      "sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ),\n    let Point := Fin d → ℤ\n    ∀ (S : Finset Point),\n      let Step := {s : Point // s ∈ S}\n      let inOrthant (point : Point) : Prop :=\n        ∀ i, 0 ≤ point i\n      let vertices (start : Point) (word : List Step) : List Point :=\n        word.scanl (fun point step => point + step.val) start\n      let legal (start : Point) (word : List Step) : Prop :=\n        ∀ point ∈ vertices start word, inOrthant point\n      let endpoint (start : Point) (word : List Step) : Point :=\n        word.foldl (fun point step => point + step.val) start\n      let walkWeight (weight : Step → ℝ) (word : List Step) : ℝ :=\n        (word.map weight).prod\n      let coefficient (weight : Step → ℝ) (exponent : Fin d → ℕ) (n : ℕ) : ℝ := by\n        classical\n        exact Finset.sum Finset.univ fun f : Fin n → Step =>\n          let word := List.ofFn f\n          if legal 0 word ∧ endpoint 0 word = (fun i => (exponent i : ℤ))\n          then walkWeight weight word else 0\n      let scalesSeries (weight : Step → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n        ∀ (exponent : Fin d → ℕ) (n : ℕ),\n          coefficient weight exponent n =\n            (Finset.prod Finset.univ fun i => α i ^ exponent i) * β ^ n *\n              coefficient (fun _ => 1) exponent n\n      let central (weight : Step → ℝ) : Prop :=\n        ∀ (start : Point) (first second : List Step),\n          legal start first → legal start second →\n          first.length = second.length → endpoint start first = endpoint start second →\n          walkWeight weight first = walkWeight weight second\n      let stepFormula (weight : Step → ℝ) (α : Fin d → ℝ) (β : ℝ) : Prop :=\n        ∀ step : Step, weight step = β * Finset.prod Finset.univ (fun i => α i ^ step.val i)\n      ∀ (weight : Step → ℝ),\n        (∀ step, 0 < weight step) →\n        ∀ (α : Fin d → ℝ) (β : ℝ), scalesSeries weight α β →\n          central weight ∧ stepFormula weight α β\n",
+    "state": "preparing",
+    "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6"
+  },
+  "target_id": "proposition"
+}

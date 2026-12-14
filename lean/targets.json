@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6",
-      "source": {
-        "revision": "c2c77776be07ac44ef2e53dad2b152b29899989d",
-        "path": "README.md",
-        "sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
-        "authors": [
-          "J. Courtiel",
-          "S. Melczer",
-          "M. Mishna",
-          "K. Raschel"
-        ],
-        "locator": "Conjecture Twenty-One on page thirty, in the first subsection on conjectures about the converse.",
-        "prior_credit": "The source credits Lecouvey and Tarrago with the root-system case. The cited Trureturing theorem refutes the unrestricted conjecture with a three-dimensional counterexample."
-      },
       "reading": {
         "en": {
           "statement": "Let $Q_a(x_1,\\ldots,x_d;t)$ be the formal generating series of walks from the origin in the nonnegative orthant. Each walk of length $n$ ending at $\\mathbf i=(i_1,\\ldots,i_d)$ contributes its weight times $x_1^{i_1}\\cdots x_d^{i_d}t^n$. Let $Q$ be the series for the same walks with every step weight equal to one.\n\nSuppose the real scaling constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$ satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t).\n$$\nMust the weighting be central, and must the same scaling constants satisfy\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\nwhere $\\pi_k(s)$ is the $k$th coordinate of the step $s$?",
@@ -38,7 +23,46 @@
           "title": "Courtiel、Melczer、Mishna 和 Raschel 关于格点游走中心赋权的猜想二十一",
           "value": "考察原点游走生成级数的缩放能否决定所有步权，并推出任意起点游走所需的中心赋权性质。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty word contributes the constant term at the origin. Unreachable indices contribute zero. Orthant boundaries are included. Lean uses totalized integer powers at zero base. The fixed unit scales give the result on the ordinary domain of the displayed powers as well.",
+        "correspondence": {
+          "conclusion": "The weighting must be central for equal length legal walks with common start and endpoint, and every step weight must satisfy the signed coordinate product with those scales.",
+          "correspondence": "The finite sums enumerate all ordered words of each time degree and the formal change of variables is implemented as coefficient multipliers.",
+          "definitions": "The walk definitions use the nonnegative integer orthant, the step product weight and the two origin generating series of Equations Thirty-Four and Thirty-Five.",
+          "hypotheses": "An arbitrary finite integer step set carries strictly positive real weights and the real spatial and time scales give equality at every coefficient.",
+          "reviewer": "site-review-ZUmXL7SmrZpGIra19WALyvIvjhTE8gv-fevXqKevPqY",
+          "scope": "The target covers the unrestricted converse in the original question. The separate linear independence conjecture and finite degree questions have their own source coordinates.",
+          "source_statement": "Conjecture Twenty-One on page thirty of version two asks for the converse of the weighted to unweighted generating series relation."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums, lists and real arithmetic. The original mathematical definitions come from the source and the fixed upstream refutation is cited as a separate result.",
+        "domains": "Points have integer coordinates. Endpoint exponents and time degrees are natural numbers. Step weights and scaling constants are real numbers.",
+        "evidence": {
+          "audit_sha256": "af2e78e9a5be5ba49ff1d4fad5c021c5f28a35d70d2142daa420775ec58af063",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6d3e288eac680a30273678ae0bb24a07f4918694516a7ac8417bf6f2e4910de"
+        },
+        "nonvacuity": "The all unit weighting and all unit scales satisfy the series hypothesis. The cited positive weighted model also satisfies it with unit scales and has legal origin walks of positive length.",
+        "preparer": "site-publication-c2c77776be07ac44ef2e53dad2b152b29899989d",
+        "reviewer": "site-review-ZUmXL7SmrZpGIra19WALyvIvjhTE8gv-fevXqKevPqY",
+        "source_sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
+        "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6"
+      },
+      "source": {
+        "authors": [
+          "J. Courtiel",
+          "S. Melczer",
+          "M. Mishna",
+          "K. Raschel"
+        ],
+        "locator": "Conjecture Twenty-One on page thirty, in the first subsection on conjectures about the converse.",
+        "path": "README.md",
+        "prior_credit": "The source credits Lecouvey and Tarrago with the root-system case. The cited Trureturing theorem refutes the unrestricted conjecture with a three-dimensional counterexample.",
+        "revision": "c2c77776be07ac44ef2e53dad2b152b29899989d",
+        "sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d"
+      },
+      "state": "ready",
+      "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6"
     }
   }
 }

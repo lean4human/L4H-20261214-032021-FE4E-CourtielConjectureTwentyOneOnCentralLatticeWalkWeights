@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural dimension includes zero in Lean and a finite step set can be empty.",
+      "clause": "dimension-and-step-set",
+      "conclusion": "Both parts of the consequent concern the same chosen step set and dimension throughout.",
+      "definitions": "Points are integer coordinate functions and each step carries membership in the chosen finite set.",
+      "dependencies": "Finite coordinates and the finite step subtype supply the index types for the subsequent sums and products.",
+      "hypotheses": "The finite integer step set is arbitrary, as specified in the introduction and Conjecture Twenty-One.",
+      "nonvacuity": "The domain admits nonempty step sets in positive dimension, including the cited three dimensional model.",
+      "quantifiers": "The claim ranges over every natural dimension and every finite step set in that dimension.",
+      "scope_and_credit": "The finite step model comes from the introduction and the unrestricted choice from the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty walk tests its single vertex. A walk touching a coordinate hyperplane remains legal there.",
+      "clause": "legal-walks",
+      "conclusion": "A legal walk stays in the nonnegative integer orthant at all its vertices.",
+      "definitions": "The scan lists the initial point and all subsequent points, and the orthant test is coordinatewise.",
+      "dependencies": "The scan uses pointwise integer addition and the endpoint helper uses the same addition in a fold.",
+      "hypotheses": "The step subtype requires each move to belong to the same chosen step set.",
+      "nonvacuity": "The empty walk at the origin is legal, and a nonnegative step supplies a legal one step example.",
+      "quantifiers": "The legality predicate ranges over every vertex of each finite walk under consideration.",
+      "scope_and_credit": "The legal walk convention follows the paths in Definition Twelve and the generating series in Section Five subsection Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word maps to an empty list whose product is the real number one.",
+      "clause": "walk-weight",
+      "conclusion": "The computed weight equals the product of the individual weights for every step occurrence.",
+      "definitions": "The ordered word is mapped to its step weights and the resulting list is multiplied with multiplicity.",
+      "dependencies": "The same weight function is used for coefficients and for comparisons between equal length walks.",
+      "hypotheses": "The conjecture assumes strict positivity of the step weights through its outer implication.",
+      "nonvacuity": "Repeated occurrences contribute repeated factors and a one step word carries its own step weight.",
+      "quantifiers": "The weight is defined for every finite step word and every assignment of real step weights.",
+      "scope_and_credit": "This is the product in Equation Thirty-Five, with repeated steps counted as in the original work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty origin walk contributes one at the constant term. A missing endpoint contributes zero.",
+      "clause": "origin-series",
+      "conclusion": "For each monomial, the weighted coefficient is the sum of the corresponding walk weights.",
+      "definitions": "A length indexed function gives one ordered word. The sum collects legal origin walks at the specified endpoint.",
+      "dependencies": "The enumeration uses the finite step subtype, the word conversion, orthant legality and the folded endpoint.",
+      "hypotheses": "Both series use the same words and endpoint rule. The unweighted series assigns one to every step.",
+      "nonvacuity": "Legal origin words appear in the sum with their full weights, including the contribution at degree zero.",
+      "quantifiers": "Each fixed time degree ranges over all functions from its finite index type into the step subtype.",
+      "scope_and_credit": "Equations Thirty-Four and Thirty-Five in the original paper define exactly the two origin series used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term uses zeroth powers. Both sides vanish at unreachable endpoint and time indices.",
+      "clause": "coefficientwise-scaling",
+      "conclusion": "This coefficient identity is the formal series equality in the antecedent of the conjecture.",
+      "definitions": "The substituted unweighted coefficient is multiplied by each coordinate scale raised to its exponent and by the time scale raised to the degree.",
+      "dependencies": "The identity uses the preceding coefficient definition and powers with natural exponents.",
+      "hypotheses": "The weighted and substituted unweighted coefficients must agree at each index before the converse is invoked.",
+      "nonvacuity": "The unit weighting and unit scales satisfy the premise, and the cited witness has positive time walks as well.",
+      "quantifiers": "The equality ranges over every natural endpoint exponent vector and every natural time degree.",
+      "scope_and_credit": "This is Equation Thirty-Six in the antecedent of Conjecture Twenty-One in the four authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper leaves the convention for a zero scale with a negative step exponent implicit. Lean uses its totalized integer power.",
+      "clause": "positive-weights-and-same-scales",
+      "conclusion": "The same tuple is used in the consequent step identity, alongside the centrality conclusion.",
+      "definitions": "One real scale is indexed by each coordinate and a separate real scale governs time.",
+      "dependencies": "The final implication refers to the coefficient equality and both conclusion predicates in the preceding definitions.",
+      "hypotheses": "Strict positivity is required of every step weight and the coefficientwise equality is required of the scaling tuple.",
+      "nonvacuity": "The cited refutation uses unit scales and strictly positive weights, so its witness lies in the ordinary real domain of the powers.",
+      "quantifiers": "The target tests every positive weight assignment and each tuple of real scales that satisfies the series equality.",
+      "scope_and_credit": "The positive weighting and converse are in Conjecture Twenty-One. The unit scale refutation is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The legality predicates exclude starts outside the orthant, and a legal common start may be on its boundary.",
+      "clause": "centrality",
+      "conclusion": "The first conjunct gives equality of the two real walk weights.",
+      "definitions": "Centrality compares weights of legal walks with equal length and equal endpoint at the same start.",
+      "dependencies": "This clause uses the legal walk predicate, folded endpoints and the common weight product.",
+      "hypotheses": "Both walks must be legal, and their lengths and endpoints must agree.",
+      "nonvacuity": "The cited result uses two legal loops from an interior point, so this comparison addresses walks outside the origin slice.",
+      "quantifiers": "Every common starting point and every pair of finite step words is quantified.",
+      "scope_and_credit": "Definition Twelve supplies the arbitrary shared start. Conjecture Twenty-One asks for centrality on that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative coordinates use integer powers. The zero scale case uses Lean’s totalized inverse, while the paper leaves that convention implicit.",
+      "clause": "signed-step-formula",
+      "conclusion": "Each step weight must equal the time scale times the product of the coordinate scale powers.",
+      "definitions": "The coordinate of a step is an integer exponent and the product ranges over all coordinate indices.",
+      "dependencies": "The formula uses the same step subtype and the same scaling parameters as the enclosing implication.",
+      "hypotheses": "The real scales are the very scales from the series hypothesis for the positive step weighting.",
+      "nonvacuity": "In the fixed counterexample the scales are one and all powers used by the formula are defined in ordinary real arithmetic.",
+      "quantifiers": "The formula applies to every member of the chosen step set, including steps unseen by origin walks.",
+      "scope_and_credit": "The product with signed coordinate exponents is the second conclusion stated on page thirty of the original paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6d3e288eac680a30273678ae0bb24a07f4918694516a7ac8417bf6f2e4910de",
+  "repository": "lean4human/L4H-20261214-032021-FE4E-CourtielConjectureTwentyOneOnCentralLatticeWalkWeights",
+  "reviewer_operation": "site-review-ZUmXL7SmrZpGIra19WALyvIvjhTE8gv-fevXqKevPqY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions cover the finite integer step model, positivity, the origin series, coefficientwise equality, arbitrary starting point centrality and the all step formula with the same scales. These clauses account for the entire implication of Conjecture Twenty-One in Section Five subsection Six part One, as read with Definition Twelve and Equations Thirty-Four through Thirty-Six. The original displays signed exponents and leaves the zero base convention implicit. The fixed refutation supplies unit scales and therefore applies on the ordinary real domain of the displayed formula.",
+  "source_digest": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
+  "target_id": "proposition"
+}
