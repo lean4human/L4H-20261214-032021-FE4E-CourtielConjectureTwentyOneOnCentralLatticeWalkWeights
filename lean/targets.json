@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-032021-FE4E-CourtielConjectureTwentyOneOnCentralLatticeWalkWeights",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "43ea37fcfdd50219173d7cc7f4e70e3667f8c0894763d98282bb439c5658ffd6",
+      "source": {
+        "revision": "c2c77776be07ac44ef2e53dad2b152b29899989d",
+        "path": "README.md",
+        "sha256": "2a8bdd980395ea71b2a8d5390f7fc6ef5365c79023cd4e5ec642cbadfbdf475d",
+        "authors": [
+          "J. Courtiel",
+          "S. Melczer",
+          "M. Mishna",
+          "K. Raschel"
+        ],
+        "locator": "Conjecture Twenty-One on page thirty, in the first subsection on conjectures about the converse.",
+        "prior_credit": "The source credits Lecouvey and Tarrago with the root-system case. The cited Trureturing theorem refutes the unrestricted conjecture with a three-dimensional counterexample."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $Q_a(x_1,\\ldots,x_d;t)$ be the formal generating series of walks from the origin in the nonnegative orthant. Each walk of length $n$ ending at $\\mathbf i=(i_1,\\ldots,i_d)$ contributes its weight times $x_1^{i_1}\\cdots x_d^{i_d}t^n$. Let $Q$ be the series for the same walks with every step weight equal to one.\n\nSuppose the real scaling constants $\\alpha_1,\\ldots,\\alpha_d,\\beta$ satisfy\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t).\n$$\nMust the weighting be central, and must the same scaling constants satisfy\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\nwhere $\\pi_k(s)$ is the $k$th coordinate of the step $s$?",
+          "title": "Courtiel, Melczer, Mishna and Raschel’s Conjecture Twenty-One on central weights for lattice walks",
+          "value": "Asks whether rescaling the origin-walk generating series determines all step weights and forces centrality for walks from arbitrary starts."
+        },
+        "zh": {
+          "statement": "设 $Q_a(x_1,\\ldots,x_d;t)$ 为从原点出发且始终位于非负正交象限内的游走的形式生成级数。每条长度为 $n$、终点为 $\\mathbf i=(i_1,\\ldots,i_d)$ 的游走贡献其权重乘以 $x_1^{i_1}\\cdots x_d^{i_d}t^n$。设 $Q$ 为同一游走模型中所有步向量的权重均为一时的生成级数。\n\n假设实数缩放常数 $\\alpha_1,\\ldots,\\alpha_d,\\beta$ 满足\n$$\nQ_a(x_1,\\ldots,x_d;t)=Q(\\alpha_1x_1,\\ldots,\\alpha_dx_d;\\beta t).\n$$\n该赋权是否必为中心赋权，并且同一组缩放常数是否必满足\n$$\na_s=\\beta\\prod_{k=1}^d\\alpha_k^{\\pi_k(s)}\\qquad (s\\in S),\n$$\n其中 $\\pi_k(s)$ 是步向量 $s$ 的第 $k$ 个坐标？",
+          "title": "Courtiel、Melczer、Mishna 和 Raschel 关于格点游走中心赋权的猜想二十一",
+          "value": "考察原点游走生成级数的缩放能否决定所有步权，并推出任意起点游走所需的中心赋权性质。"
+        }
+      }
+    }
+  }
 }
